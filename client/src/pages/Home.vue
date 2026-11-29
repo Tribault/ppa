@@ -23,7 +23,7 @@
       </div>
       <div class="home-browse">
         <select v-model="browseMode" class="home-browse-select">
-          <option value="new">{{ $t('home.browseNew') }}</option>
+          <option v-if="SHOW_NEW_ARRIVALS" value="new">{{ $t('home.browseNew') }}</option>
           <option value="all">{{ $t('home.browseAll') }}</option>
           <option value="country">{{ $t('home.browseCountry') }}</option>
           <option value="genre">{{ $t('home.browseGenre') }}</option>
@@ -110,6 +110,7 @@ import { usePosterStore } from '@/stores/posters'
 import { useTagStore } from '@/stores/tags'
 import { useMessageStore } from '@/stores/messages'
 import { ref, computed, onMounted, watch } from 'vue'
+import { SHOW_NEW_ARRIVALS } from '@/config'
 import { useRoute, useRouter } from 'vue-router'
 import {
   Squares2X2Icon,
@@ -135,7 +136,10 @@ const limit = computed(() => view.value === 'list' ? 30 : 10)
 const PREVIEW_LIMIT = 12
 
 type BrowseMode = 'new' | 'all' | 'country' | 'genre' | 'tag'
-const BROWSE_MODES: BrowseMode[] = ['new', 'all', 'country', 'genre', 'tag']
+const DEFAULT_MODE: BrowseMode = SHOW_NEW_ARRIVALS ? 'new' : 'all'
+const BROWSE_MODES: BrowseMode[] = SHOW_NEW_ARRIVALS
+  ? ['new', 'all', 'country', 'genre', 'tag']
+  : ['all', 'country', 'genre', 'tag']
 
 // The browse state lives in the URL (?browse=genre&genre=Drame&page=2) so it
 // survives opening a poster and coming back, a page refresh, or a shared link.
@@ -144,7 +148,7 @@ const queryString = (key: string) => {
   return typeof v === 'string' ? v : ''
 }
 const initialMode = queryString('browse') as BrowseMode
-const browseMode = ref<BrowseMode>(BROWSE_MODES.includes(initialMode) ? initialMode : 'new')
+const browseMode = ref<BrowseMode>(BROWSE_MODES.includes(initialMode) ? initialMode : DEFAULT_MODE)
 const selectedCountry = ref(queryString('country'))
 const selectedGenre = ref(queryString('genre'))
 const selectedTagId = ref(queryString('tag'))
@@ -184,7 +188,7 @@ function loadPosters(page = 1) {
 
 function syncUrl(page: number) {
   const query: Record<string, string> = {}
-  if (browseMode.value !== 'new') query.browse = browseMode.value
+  if (browseMode.value !== DEFAULT_MODE) query.browse = browseMode.value
   if (browseMode.value === 'country' && selectedCountry.value) query.country = selectedCountry.value
   if (browseMode.value === 'genre' && selectedGenre.value) query.genre = selectedGenre.value
   if (browseMode.value === 'tag' && selectedTagId.value) query.tag = selectedTagId.value
