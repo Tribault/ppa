@@ -131,7 +131,7 @@ const messageStore = useMessageStore()
 const loading = ref(true)
 
 const view = ref<'grid' | 'list'>((localStorage.getItem('posterView') as 'grid' | 'list') || 'grid')
-const limit = computed(() => view.value === 'list' ? 30 : 10)
+const limit = computed(() => view.value === 'list' ? 30 : 20)
 
 const PREVIEW_LIMIT = 12
 
@@ -218,6 +218,8 @@ onMounted(async () => {
     posterStore.fetchFilters({ forSale: true }),
     tagStore.fetchTags(),
   ])
+  // A link to a page that no longer exists opens the last page instead
+  if (posterStore.pages && initialPage > posterStore.pages) await loadPosters(posterStore.pages)
   loading.value = false
 })
 
@@ -374,9 +376,11 @@ watch(browseMode, (mode) => {
 
 .grid-container {
   flex: 1;
-  display: grid;
-  align-items: start;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* an incomplete last row is centred */
+  align-content: flex-start;
+  align-items: flex-start;
   gap: 1rem;
   padding: 1rem;
   border-radius: 15px;
@@ -432,10 +436,6 @@ watch(browseMode, (mode) => {
     justify-content: center;
     flex-basis: 100%;
     order: 3;
-  }
-
-  .grid-container {
-    justify-items: center;
   }
 }
 </style>
