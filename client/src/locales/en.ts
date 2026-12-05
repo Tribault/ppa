@@ -183,6 +183,15 @@ export default {
       bookings: 'Bookings',
       sales: 'Sales',
       users: 'Users',
+      visits: 'Visits',
+    },
+    visits: {
+      days: '{n} days',
+      total: 'Unique visitors over the period',
+      average: 'Daily average',
+      day: 'Day',
+      visitors: 'Unique visitors',
+      privacy: 'Anonymous count: no cookies, no IP addresses kept. A visitor is counted once per day.',
     },
     posters: {
       search: 'Search poster...',

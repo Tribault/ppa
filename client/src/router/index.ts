@@ -16,6 +16,7 @@ import EmailVerification from '@/pages/auth/EmailVerification.vue'
 import ResendVerification from '@/pages/auth/ResendVerification.vue'
 import Help from '@/pages/Help.vue'
 import Gallery from '@/pages/Gallery.vue'
+import Visits from '@/pages/admin/Visits.vue'
 
 const routes = [
   { path: '/', component: Home },
@@ -26,6 +27,8 @@ const routes = [
   { path: '/signup', component: Signup, meta: { bookingOnly: true } },
   { path: '/admin', component: Admin, meta: { requiresAuth: true, roles: ['admin'] } },
   { path: '/admin/new', component: PosterForm, meta: { requiresAuth: true, roles: ['admin'] } },
+  // Not linked anywhere: open it by typing the address
+  { path: '/admin/visites', component: Visits, meta: { requiresAuth: true, roles: ['admin'] } },
   { path: '/admin/edit/:id', component: PosterForm, props: true, meta: { requiresAuth: true, roles: ['admin'] } },
   { path: '/account', component: Account, meta: { requiresAuth: true, roles: ['user'], bookingOnly: true } },
   { path: '/forgot-password', component: ForgotPassword },

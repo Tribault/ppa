@@ -184,6 +184,15 @@ export default {
       bookings: 'Réservations',
       sales: 'Ventes',
       users: 'Utilisateurs',
+      visits: 'Visites',
+    },
+    visits: {
+      days: '{n} jours',
+      total: 'Visiteurs uniques sur la période',
+      average: 'Moyenne par jour',
+      day: 'Jour',
+      visitors: 'Visiteurs uniques',
+      privacy: 'Comptage anonyme : pas de cookie, aucune adresse IP conservée. Un même visiteur est compté une fois par jour.',
     },
     posters: {
       search: 'Chercher affiche...',
