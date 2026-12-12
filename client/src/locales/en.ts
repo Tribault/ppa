@@ -349,7 +349,7 @@ export default {
       countryPlaceholder: 'Country',
       sizeLabel: 'Size',
       size120: '120x160 cm',
-      size60: '60x80 cm',
+      size40: '40x60 cm',
       sizeOther: 'Other',
       sizeOtherPlaceholder: 'Specify the size',
       priceLabel: 'Price',

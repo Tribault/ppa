@@ -108,8 +108,8 @@
                   <label for="sizeL">{{ $t('form.poster.size120') }}</label>
                 </span>
                 <span class="radio-option">
-                  <input type="radio" id="sizeM" value="60*80 cm" v-model="sizeChoice" />
-                  <label for="sizeM">{{ $t('form.poster.size60') }}</label>
+                  <input type="radio" id="sizeM" value="40*60 cm" v-model="sizeChoice" />
+                  <label for="sizeM">{{ $t('form.poster.size40') }}</label>
                 </span>
                 <span class="radio-option">
                   <input type="radio" id="sizeOther" value="other" v-model="sizeChoice" />
@@ -293,7 +293,7 @@ const mainActorsText = computed({
 
 const sizeChoice = computed({
   get: () => {
-    if (form.value.size === '120*160 cm' || form.value.size === '60*80 cm') return form.value.size
+    if (form.value.size === '120*160 cm' || form.value.size === '40*60 cm') return form.value.size
     return 'other'
   },
   set: (val: string) => {

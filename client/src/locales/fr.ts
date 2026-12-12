@@ -350,7 +350,7 @@ export default {
       countryPlaceholder: 'Pays',
       sizeLabel: 'Taille',
       size120: '120x160 cm',
-      size60: '60x80 cm',
+      size40: '40x60 cm',
       sizeOther: 'Autre',
       sizeOtherPlaceholder: 'Précisez la taille',
       priceLabel: 'Prix',
