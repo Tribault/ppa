@@ -38,7 +38,7 @@
     :visible="showModal"
     :posterToEdit="editingPoster"
     @close="closeModal"
-    @saved="fetchList(1)"
+    @saved="onSaved"
   />
   <tag-edit :visible="showTagModal" @close="closeTagModal" />
   <location-edit :visible="showLocationModal" @close="closeLocationModal" />
@@ -80,6 +80,15 @@ const openEditPoster = (poster: any) => {
 
 const closeModal = () => {
   showModal.value = false
+}
+
+// After editing, stay on the current page; after creating, go back to page 1.
+// If the edit emptied the current page (e.g. under a letter filter), fall back
+// to the last page that still exists.
+async function onSaved() {
+  if (!editingPoster.value) return fetchList(1)
+  await fetchList()
+  if (posterStore.pages && posterStore.page > posterStore.pages) await fetchList(posterStore.pages)
 }
 
 // Reload the list on close so renamed tags/locations show their new names
